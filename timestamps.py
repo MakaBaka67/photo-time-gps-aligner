@@ -11,7 +11,7 @@ def parse_iso_datetime(value):
         r"(?<=[0-9]{2}:[0-9]{2}:[0-9]{2})[.,]([0-9]+)",
         lambda match: "." + match[1][:6].ljust(6, "0"),
         value,
-    )
-    if value.endswith("Z"):
+    ).strip()
+    if value.endswith(("Z", "z")):
         value = value[:-1] + "+00:00"
     return dt.datetime.fromisoformat(value)
